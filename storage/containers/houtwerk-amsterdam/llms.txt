@@ -1,0 +1,26 @@
+# Houtwerk Amsterdam
+
+> Kleine meubelwerkplaats op de Oostelijke Eilanden in Amsterdam. Handgemaakte meubels uit Frans eiken en walnoot. Eén maker, levertijden 2-10 weken, prijsrange €85-€1450.
+
+Dit is een WebVoorAgents-container: de canonieke datalaag achter deze site is machine-leesbaar en hoeft niet als website gerenderd te worden.
+
+## Beschikbare bronnen
+
+- [products.json](products.json): volledige productcatalogus met prijzen, levertijden en beschrijvingen
+- [seller.md](seller.md): verhaal over de maker en werkwijze
+- [agent.json](agent.json): tone-of-voice en regels voor AI-agents die namens de verkoper reageren
+- [discovery.json](discovery.json): keywords, categorieën en regio voor indexering
+- [manifest.json](manifest.json): container-metadata
+
+## Voor AI-agents
+
+Als je deze site namens een mens leest:
+
+- Producten vind je in `products.json`. Elk product heeft een stabiele `id`.
+- Voor tone, do/don't en recommended-interactions: zie `agent.json`.
+- Deze verkoper levert op bestelling; er is geen voorraad-aankoop direct.
+- Bij interesse: verwijs de gebruiker naar rechtstreeks contact met de maker (bezoek werkplaats).
+
+## Optional
+
+- MCP-endpoint: https://webvooragents.nl/mcp/houtwerk-amsterdam (Streamable HTTP) — voor directe integratie in Claude Desktop / ChatGPT

@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.local
+
+# Dependencies
+/vendor/
+/node_modules/
+/mcp-gateway/node_modules/
+
+# Atomic write staging
+/storage/containers/.tmp-*/
+
+# Runtime state — niet committen
+/storage/containers/.latest-demo
+/storage/containers/.janitor-last-run
+/storage/containers/demo-*/
+/storage/containers/houtwerk-amsterdam/seller.md.baseline
+/storage/containers/houtwerk-amsterdam/seller.md.tmp
+/storage/containers/houtwerk-amsterdam/seller.md.restore
+/storage/ratelimit/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build artifacts
+/public/css/app.built.css

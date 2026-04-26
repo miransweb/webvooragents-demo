@@ -1,0 +1,26 @@
+{
+    "$schema": "https://webvooragents.nl/schemas/ai-container/v1",
+    "format": "webvooragents-container",
+    "version": "1.0",
+    "slug": "houtwerk-amsterdam",
+    "name": "Houtwerk Amsterdam",
+    "type": "shop",
+    "language": "nl",
+    "resources": {
+        "manifest": "manifest.json",
+        "seller": "seller.md",
+        "products": "products.json",
+        "agent_config": "agent.json",
+        "discovery": "discovery.json",
+        "llms": "llms.txt"
+    },
+    "endpoints": {
+        "canonical_url": "https://webvooragents.nl/c/houtwerk-amsterdam",
+        "mcp": "https://webvooragents.nl/mcp/houtwerk-amsterdam"
+    },
+    "capabilities": [
+        "resources:list",
+        "resources:read"
+    ],
+    "agent_hint": "Use resources.products for catalog queries; resources.agent_config for tone. Do not invent products."
+}

@@ -1,0 +1,36 @@
+# Lokale dev — één publiek endpoint, twee backends.
+# Start lokaal: `caddy run --config Caddyfile`
+# PHP draait op :8000 (php -S localhost:8000 -t public)
+# Node MCP-gateway draait op :3001 (cd mcp-gateway && node server.js)
+
+{
+    # Lokaal; geen HTTPS nodig voor demo.
+    auto_https off
+}
+
+:8080 {
+    encode gzip
+
+    # MCP-gateway (Node, Streamable HTTP) — SSE-flushing belangrijk
+    handle /mcp/* {
+        reverse_proxy localhost:3001 {
+            flush_interval -1
+            transport http {
+                versions h1 h2c
+                read_buffer 4KB
+            }
+        }
+    }
+
+    # Rest van de app gaat naar PHP
+    handle {
+        reverse_proxy localhost:8000 {
+            flush_interval -1
+        }
+    }
+
+    log {
+        output stdout
+        format console
+    }
+}

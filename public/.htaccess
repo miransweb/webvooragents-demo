@@ -1,0 +1,40 @@
+# Public document root — alle publieke URLs starten hier.
+# .env, app/, vendor/, storage/, config/ staan ÉÉN niveau hoger en zijn niet bereikbaar.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bestaande bestanden (CSS, JS, hero.jpg via Fileserve) direct serveren.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Alles overig naar index.php (front controller).
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Bij PHP-fouten geen stack traces of paths in de response — productie-default.
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag display_startup_errors Off
+    php_flag expose_php Off
+</IfModule>
+
+# Strip server-fingerprints
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header always set X-Content-Type-Options "nosniff"
+    # SAMEORIGIN ipv DENY — bestandenlijst rendert eigen container-files in iframes.
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
+# Geen directory listings
+Options -Indexes -MultiViews
+
+# Compress text-responses (TransIP heeft mod_deflate normaal aan)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>

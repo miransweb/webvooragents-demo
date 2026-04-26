@@ -1,0 +1,39 @@
+{
+    "version": "1.0",
+    "keywords": [
+        "meubels Amsterdam",
+        "eiken eettafel",
+        "walnoot ladekast",
+        "scandinavische stoelen",
+        "handgemaakte meubels",
+        "Frans eiken",
+        "meubelmaker Oostelijke Eilanden",
+        "kleine meubelmakerij"
+    ],
+    "categories": [
+        {"id": "eettafels", "label": "Eettafels", "count": 3},
+        {"id": "stoelen", "label": "Stoelen", "count": 3},
+        {"id": "kasten", "label": "Kasten", "count": 2},
+        {"id": "klein-werk", "label": "Klein werk", "count": 3}
+    ],
+    "region": {
+        "country": "NL",
+        "city": "Amsterdam",
+        "district": "Oostelijke Eilanden"
+    },
+    "schema_org": [
+        {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Houtwerk Amsterdam",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Amsterdam",
+                "addressCountry": "NL"
+            },
+            "priceRange": "€85-€1450"
+        }
+    ],
+    "product_types": ["Product"],
+    "languages_served": ["nl"]
+}

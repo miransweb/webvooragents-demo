@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 267" preserveAspectRatio="xMidYMid slice">
+    <defs>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cdb284"/>
+            <stop offset="1" stop-color="#79572f"/>
+        </linearGradient>
+        <pattern id="grain" width="100" height="6" patternUnits="userSpaceOnUse">
+            <path d="M0 3 Q 25 0 50 3 T 100 3" stroke="#43311b" stroke-opacity="0.12" fill="none"/>
+        </pattern>
+    </defs>
+    <rect width="400" height="267" fill="url(#wood)"/>
+    <rect width="400" height="267" fill="url(#grain)"/>
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+          font-family="Instrument Serif, serif" font-size="18" fill="#2e2213" font-style="italic">
+        Houtwerk Amsterdam
+    </text>
+</svg>

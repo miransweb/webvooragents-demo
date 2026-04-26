@@ -1,0 +1,47 @@
+# Project-root .htaccess voor TransIP shared hosting (project IN public_html).
+#
+# Apache leest deze. Het regelt:
+#   1. Block toegang tot gevoelige bestanden en mappen.
+#   2. Statische assets in public/ (CSS, JS, afbeeldingen) worden direct geserveerd
+#      door %{REQUEST_URI} naar public/ te rewriten als het bestand daar bestaat.
+#   3. Alle overige requests (routes als /demo/upload, /c/houtwerk-amsterdam) gaan
+#      naar de front-controller in public/index.php.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block gevoelige top-level bestanden meteen — let op: regex matcht ALLEEN bestanden
+    # in de project-root (geen slash). Sub-paths zoals /c/{slug}/file/seller.md gaan via
+    # de PHP-controller en mogen wel.
+    RewriteRule ^(\.env|\.env\..*|composer\.(json|lock)|README\.md|GETTING_STARTED\.md|.+\.example|\.gitignore|\.htaccess)$ - [F,L]
+
+    # Block gevoelige mappen.
+    RewriteRule ^(app|config|vendor|storage|docs|mcp-gateway|tests|\.git)(/|$) - [F,L]
+
+    # Statisch bestand uit public/? Dan rewriten we %{REQUEST_URI} naar public/ —
+    # Apache serveert het bestand met de juiste MIME-type (text/css, application/javascript, image/jpeg, …).
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Alle andere requests → front-controller in public/.
+    RewriteRule ^ public/index.php [L,QSA]
+</IfModule>
+
+# Defensieve headers, ook op static responses (PHP zet ze ook nog op HTML).
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header always set X-Content-Type-Options "nosniff"
+    # SAMEORIGIN ipv DENY zodat de bestanden-lijst zijn eigen container-files mag iframe'n.
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
+Options -Indexes -MultiViews
+
+# Disable gzip-compressie en output-buffering voor SSE-endpoints zodat streaming
+# events direct doorkomen i.p.v. opgespaard te worden tot het einde van de respons.
+<IfModule mod_setenvif.c>
+    SetEnvIfNoCase Request_URI "/(demo/(upload|search)/(process|stream)|c/[^/]+/seller/regenerate)" no-gzip dont-vary
+</IfModule>
